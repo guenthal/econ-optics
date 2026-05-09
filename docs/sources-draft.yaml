@@ -1,0 +1,176 @@
+# EconOptics v1 Indicator Catalog (Draft)
+# Status: Schema locked. Per-indicator descriptions to be authored before Phase 1 build.
+
+indicators:
+  - id: DFEDTARU
+    name: Federal Funds Target Rate (Upper Bound)
+    source: FRED
+    frequency: daily
+    units: percent
+    seasonal_adjustment: NA
+    themes: [yields_fed]
+    tags: [monetary_policy, interest_rates]
+    description:
+      what: TODO
+      why: TODO
+      how_to_read: TODO
+      watch_for: TODO
+    relationships:
+      - { id: DGS10, type: influences }
+      - { id: DGS2, type: influences }
+      - { id: MORTGAGE30US, type: influences }
+
+  - id: DGS10
+    name: 10-Year Treasury Yield
+    source: FRED
+    frequency: daily
+    units: percent
+    seasonal_adjustment: NA
+    themes: [yields_fed]
+    tags: [interest_rates, long_rates]
+    description:
+      what: TODO
+      why: TODO
+      how_to_read: TODO
+      watch_for: TODO
+    relationships:
+      - { id: DFEDTARU, type: influenced_by }
+      - { id: DGS2, type: co_moves_with }
+      - { id: MORTGAGE30US, type: influences }
+
+  - id: DGS2
+    name: 2-Year Treasury Yield
+    source: FRED
+    frequency: daily
+    units: percent
+    seasonal_adjustment: NA
+    themes: [yields_fed]
+    tags: [interest_rates, short_rates]
+    description:
+      what: TODO
+      why: TODO
+      how_to_read: TODO
+      watch_for: TODO
+    relationships:
+      - { id: DFEDTARU, type: influenced_by }
+      - { id: DGS10, type: co_moves_with }
+
+  - id: MORTGAGE30US
+    name: 30-Year Fixed Mortgage Rate
+    source: FRED
+    frequency: weekly
+    units: percent
+    seasonal_adjustment: NA
+    themes: [housing, yields_fed]
+    tags: [interest_rates, housing_finance, fed_transmission]
+    description:
+      what: TODO
+      why: TODO
+      how_to_read: TODO
+      watch_for: TODO
+    relationships:
+      - { id: DGS10, type: tracks }
+      - { id: DFEDTARU, type: influenced_by }
+      - { id: HOUST, type: leading_indicator_for }
+      - { id: CSUSHPISA, type: influences }
+
+  - id: CPIAUCSL
+    name: Consumer Price Index (All Urban, YoY)
+    source: FRED
+    frequency: monthly
+    units: percent_yoy
+    seasonal_adjustment: SA
+    themes: [inflation]
+    tags: [consumer_prices, headline_inflation]
+    description:
+      what: TODO
+      why: TODO
+      how_to_read: TODO
+      watch_for: TODO
+    relationships:
+      - { id: PCEPILFE, type: co_moves_with }
+      - { id: DFEDTARU, type: influences }
+
+  - id: PCEPILFE
+    name: Core PCE Price Index (YoY)
+    source: FRED
+    frequency: monthly
+    units: percent_yoy
+    seasonal_adjustment: SA
+    themes: [inflation]
+    tags: [consumer_prices, fed_target]
+    description:
+      what: TODO
+      why: TODO
+      how_to_read: TODO
+      watch_for: TODO
+    relationships:
+      - { id: CPIAUCSL, type: co_moves_with }
+      - { id: DFEDTARU, type: influences }
+
+  - id: UNRATE
+    name: Unemployment Rate
+    source: FRED
+    frequency: monthly
+    units: percent
+    seasonal_adjustment: SA
+    themes: [labor]
+    tags: [labor_market, headline_labor]
+    description:
+      what: TODO
+      why: TODO
+      how_to_read: TODO
+      watch_for: TODO
+    relationships:
+      - { id: PAYEMS, type: co_moves_with }
+      - { id: DFEDTARU, type: influences }
+
+  - id: PAYEMS
+    name: Total Nonfarm Payrolls (MoM Change)
+    source: FRED
+    frequency: monthly
+    units: thousands_persons
+    seasonal_adjustment: SA
+    themes: [labor]
+    tags: [labor_market, jobs]
+    description:
+      what: TODO
+      why: TODO
+      how_to_read: TODO
+      watch_for: TODO
+    relationships:
+      - { id: UNRATE, type: co_moves_with }
+
+  - id: CSUSHPISA
+    name: Case-Shiller National Home Price Index
+    source: FRED
+    frequency: monthly
+    units: index_jan2000_100
+    seasonal_adjustment: SA
+    themes: [housing]
+    tags: [home_prices, housing_market]
+    description:
+      what: TODO
+      why: TODO
+      how_to_read: TODO
+      watch_for: TODO
+    relationships:
+      - { id: MORTGAGE30US, type: influenced_by }
+      - { id: HOUST, type: co_moves_with }
+
+  - id: HOUST
+    name: Housing Starts
+    source: FRED
+    frequency: monthly
+    units: thousands_units_annualized
+    seasonal_adjustment: SA
+    themes: [housing]
+    tags: [housing_supply, leading_indicator]
+    description:
+      what: TODO
+      why: TODO
+      how_to_read: TODO
+      watch_for: TODO
+    relationships:
+      - { id: MORTGAGE30US, type: influenced_by }
+      - { id: CSUSHPISA, type: co_moves_with }
